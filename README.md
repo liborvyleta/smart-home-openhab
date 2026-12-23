@@ -1,6 +1,8 @@
 # Smart home in openHAB
 
-One place to control a whole house. The TVs, air conditioning, dishwasher, boiler, solar panels and printer each had their own app. This is the configuration that brought them together in [openHAB](https://www.openhab.org), running on a Raspberry Pi in a family house.
+One place to control a whole house. The TVs, air conditioning, dishwasher, boiler, solar panels and printer each had their own app. I brought them together in openHAB, running on a Raspberry Pi in a family house.
+
+[openHAB](https://www.openhab.org) is a free, open-source smart home platform developed by its community. The platform and its phone app aren't my work. This repository is what I built on top of it: the setup of the devices, the pages you see in the app, the rules and scripts, and a temperature station.
 
 ![Five phone screens: a bedroom, the living room and kitchen, solar energy charts, the boiler and a solar overview](images/overview.webp)
 
@@ -76,4 +78,4 @@ The [configuration](temperature-station/temperature-station.yaml) is for [ESPHom
 
 ---
 
-Made by [Libor Výleta](https://liborvyleta.github.io)
+Set up and documented by [Libor Výleta](https://liborvyleta.github.io). Not affiliated with the openHAB project.
