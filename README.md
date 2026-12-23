@@ -49,18 +49,7 @@ There are also three air conditioning units, the current electricity price and t
 
 ## How it's connected
 
-```mermaid
-flowchart LR
-  app["Phone or browser"] <--> oh["openHAB<br>on a Raspberry Pi"]
-  oh <-- "Sony" --> tv["TVs"]
-  oh <-- "Gree" --> ac["Air conditioning"]
-  oh <-- "Home Connect" --> dw["Dishwasher"]
-  oh <-- "SmartThings API" --> boiler["Boiler"]
-  goodwe["Solar inverter<br>and battery"] -- "Python script" --> oh
-  price["Electricity price"] -- "Python script" --> oh
-  printer["Printer"] -- "HP Printer" --> oh
-  station["Temperature station"] -- "ESPHome" --> oh
-```
+![The phone talks to openHAB on a Raspberry Pi. openHAB controls the TVs, air conditioning, dishwasher and boiler, and reads the solar panels, electricity price, printer and temperature station.](images/connections.webp)
 
 On its own, the home:
 
