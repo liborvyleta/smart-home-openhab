@@ -18,34 +18,13 @@ It was the practical part of my bachelor's thesis in software engineering at Tom
 
 ## What it controls
 
-<table>
-  <tr>
-    <td width="50%"><img src="images/tv.webp" alt="TV controls: power, volume, mute and the current channel"></td>
-    <td width="50%"><img src="images/dishwasher.webp" alt="Dishwasher controls: power, remote start, state, door, program and remaining time"></td>
-  </tr>
-  <tr>
-    <td><b>TVs</b><br>Power, volume and mute. You can see which channel is on.</td>
-    <td><b>Dishwasher</b><br>Pick a program, start or stop it and check the time left.</td>
-  </tr>
-  <tr>
-    <td><img src="images/solar.webp" alt="Solar panels: current power, today's and total production with a chart"></td>
-    <td><img src="images/battery.webp" alt="Battery: power, charge level and mode with a chart"></td>
-  </tr>
-  <tr>
-    <td><b>Solar panels</b><br>Power now, today's production and the last 24 hours.</td>
-    <td><b>Battery and consumption</b><br>Is it charging, and is the house buying or selling electricity?</td>
-  </tr>
-  <tr>
-    <td><img src="images/boiler.webp" alt="Boiler: switch and water temperature with a chart"></td>
-    <td><img src="images/printer.webp" alt="Printer: toner levels and status"></td>
-  </tr>
-  <tr>
-    <td><b>Boiler</b><br>Switch it on and watch the water warm up.</td>
-    <td><b>Printer</b><br>Toner levels, status and page counts.</td>
-  </tr>
-</table>
+![Solar panels with today's production and a chart, next to the battery with its charge level and a chart](images/energy.webp)
 
-There are also three air conditioning units, the current electricity price and temperatures from my own sensor.
+![Dishwasher controls with the program and remaining time, next to the boiler with its temperature chart](images/dishwasher-boiler.webp)
+
+![TV controls with volume, mute and the current channel, next to the printer with its toner levels](images/tv-printer.webp)
+
+There are also three air conditioning units, the current electricity price, the consumption of the house and temperatures from my own sensor.
 
 ## How it's connected
 
@@ -67,12 +46,10 @@ A small box I designed and 3D-printed. It sends the temperature over Wi-Fi every
 <details>
 <summary>Parts and wiring</summary>
 
-| Part | Pin |
-| --- | --- |
-| NodeMCU with ESP8266 | |
-| DS18B20 temperature probe | D2 |
-| 0.96" OLED display, SSD1306 | D4 (SDA), D1 (SCL) |
-| Button | D7 |
+- **Board:** NodeMCU with ESP8266
+- **DS18B20 temperature probe:** D2
+- **0.96" OLED display, SSD1306:** D4 (SDA) and D1 (SCL)
+- **Button:** D7
 
 The [configuration](temperature-station/temperature-station.yaml) is for [ESPHome](https://esphome.io). Put `Roboto-Black.ttf` next to it and create `secrets.yaml` with `wifi_ssid`, `wifi_password`, `fallback_password`, `ota_password` and `api_key`. Make the key with `openssl rand -base64 32` and enter the same one in openHAB.
 
@@ -85,14 +62,11 @@ The [configuration](temperature-station/temperature-station.yaml) is for [ESPHom
 3. Install the Python packages `goodwe`, `requests` and `pytz`.
 4. Add the dishwasher, the TV and the temperature station in openHAB's web interface, and name their items as in `home.sitemap`.
 5. Fill in your own values:
-
-| Where | What |
-| --- | --- |
-| `scripts/goodwejson.py` | `IP_ADRESA_MENICE`, the inverter's IP address |
-| `scripts/electree_price.py` | `EAN`, your supply point number |
-| `things/klimaP1` to `P3`, `things/hpPrint` | IP addresses of the devices |
-| `things/boiler_*` | `IDZarizeni` and `VYGENEROVANY_TOKEN` from SmartThings |
-| `rules/dishwasher`, `rules/offline_state` | your openHAB Cloud e-mail |
+   - `scripts/goodwejson.py`: the inverter's IP address instead of `IP_ADRESA_MENICE`
+   - `scripts/electree_price.py`: your supply point number in `EAN`
+   - `things/klimaP1` to `klimaP3` and `things/hpPrint`: IP addresses of the devices
+   - `things/boiler_*`: `IDZarizeni` and `VYGENEROVANY_TOKEN` from SmartThings
+   - `rules/dishwasher` and `rules/offline_state`: your openHAB Cloud e-mail
 
 ## Known limits
 
