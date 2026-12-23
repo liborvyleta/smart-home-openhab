@@ -78,4 +78,4 @@ The [configuration](temperature-station/temperature-station.yaml) is for [ESPHom
 
 ---
 
-Set up and documented by [Libor Výleta](https://liborvyleta.github.io). Not affiliated with the openHAB project.
+Set up and documented by [Libor Výleta](https://liborvyleta.dev). Not affiliated with the openHAB project.
