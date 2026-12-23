@@ -1,0 +1,88 @@
+sitemap home label="Chytrá domácnost" {
+    Frame label="Místnosti" {
+        Text label="Obývací pokoj a kuchyň" icon="sofa" {
+            Frame label="Klimatizace" {
+                Switch icon=switch item=Air_Conditioner_Napajeni1 label="Napájení"
+                Switch icon=climate item=Air_Conditioner_Unit_Mode1 label="Mód klimatizace" mappings=["cool"="Chlazení", "heat"="Topení"]
+                Setpoint icon=temperature item=Air_Conditioner_Target_Temperature1 label="Nastavená teplota [%.0f °C]" minValue=16 maxValue=30 step=1
+                Switch icon=fan item=Air_Conditioner_Wind_Speed1 label="Rychlost klimatizace" mappings=[0="Auto", 1="Pomalu", 5="Rychle"]
+                Switch icon=fan item=Air_Conditioner_Turbo_Mode1 label="Turbo"
+            }
+            Frame label="Myčka" {
+                Switch icon=switch item=Dishwasher_Napajeni label="Napájení"
+                Switch icon=switch item=Dishwasher_Remote_Start_Allowance_State label="Vzdálený start"
+                Switch icon=switch item=Dishwasher_Remote_Control_Activation_State label="Vzdálené ovládání myčky"
+                Text icon=washingmachine item=Dishwasher_Operation_State label="Stav myčky [MAP(cz.map):%s]"
+                Text icon=contact item=Dishwasher_Door_State label="Stav dveří [MAP(cz.map):%s]"
+                Switch icon=wallswitch item=Dishwasher_Program_Actions label="Ovládání myčky" mappings=["start"="Start", "stop"="Stop"]
+                Selection item=Dishwasher_Selected_Program label="Vybraný program [%s]"
+                Text icon=time item=Dishwasher_Remaining_Program_Time label="Zbývající čas"
+            }
+            Frame label="TV" {
+                Switch icon=switch item=KD55AG8_Power_Status label="Napájení"
+                Slider icon=soundvolume item=KD55AG8_Volume_speaker label="Hlasitost [%d %%]"
+                Switch icon=soundvolume item=KD55AG8_Mute_speaker label="Ztlumit"
+                Text icon=video item=KD55AG8_Playing_Title label="Kanál"
+            }
+            Frame label="Teplotní stanice" {
+                Text icon=temperature item=livingroomteplota_Teplota_obyvak label="Teplota [%.1f °C]" {
+                    Chart item=livingroomteplota_Teplota_obyvak label="Graf" period=D refresh=600000
+                }
+            }
+        }
+        Text label="Pokoje" icon="bedroom" {
+            Frame label="Klimatizace – pokoj 1" {
+                Switch icon=switch item=Air_Conditioner_Napajeni2 label="Napájení"
+                Switch icon=climate item=Air_Conditioner_Unit_Mode2 label="Mód klimatizace" mappings=["cool"="Chlazení", "heat"="Topení"]
+                Setpoint icon=temperature item=Air_Conditioner_Target_Temperature2 label="Nastavená teplota [%.0f °C]" minValue=16 maxValue=30 step=1
+                Switch icon=fan item=Air_Conditioner_Wind_Speed2 label="Rychlost klimatizace" mappings=[0="Auto", 1="Pomalu", 5="Rychle"]
+                Switch icon=fan item=Air_Conditioner_Turbo_Mode2 label="Turbo"
+            }
+            Frame label="Klimatizace – pokoj 2" {
+                Switch icon=switch item=Air_Conditioner_Napajeni3 label="Napájení"
+                Switch icon=climate item=Air_Conditioner_Unit_Mode3 label="Mód klimatizace" mappings=["cool"="Chlazení", "heat"="Topení"]
+                Setpoint icon=temperature item=Air_Conditioner_Target_Temperature3 label="Nastavená teplota [%.0f °C]" minValue=16 maxValue=30 step=1
+                Switch icon=fan item=Air_Conditioner_Wind_Speed3 label="Rychlost klimatizace" mappings=[0="Auto", 1="Pomalu", 5="Rychle"]
+                Switch icon=fan item=Air_Conditioner_Turbo_Mode3 label="Turbo"
+            }
+            Frame label="Toner v tiskárně" {
+                Text item=PrinterBlackLevel label="Černá [%.0f %%]"
+                Text item=PrinterCyanLevel label="Cyanová [%.0f %%]"
+                Text item=PrinterMagentaLevel label="Magentová [%.0f %%]"
+                Text item=PrinterYellowLevel label="Žlutá [%.0f %%]"
+                Text item=PrinterStatus label="Stav [MAP(cz.map):%s]"
+            }
+        }
+    }
+    Frame label="Energie" {
+        Text label="Solární elektrárna" icon="solarplant" {
+            Frame label="Cena elektřiny" {
+                Text icon=price item=ElectreePrice label="Cena elektřiny [%s Kč/kWh]"
+            }
+            Frame label="Solární panely" {
+                Text item=zpPv label="Výkon panelů [%.0f W]"
+                Text item=zpEday label="Dnešní výroba [%.1f kWh]"
+                Text item=zpEtotal label="Celková výroba [%.0f kWh]"
+                Chart item=zpPv label="Graf výkonu panelů" period=D refresh=600000
+            }
+            Frame label="Spotřeba energie" {
+                Text icon=energy item=zpConsumption label="Spotřeba domu [%.0f W]"
+                Text icon=energy item=zpActivePower label="Výkon do/z sítě [%.0f W]"
+                Text icon=flow item=zpGridStatusText label="Směr energie [%s]"
+                Chart item=zpConsumption label="Graf spotřeby domu" period=D refresh=600000
+            }
+            Frame label="Baterie" {
+                Text item=zpBattery label="Výkon baterie [%.0f W]"
+                Text item=zpSoc label="Stav baterie [%.0f %%]"
+                Text icon=flow item=zpBatteryStatusText label="Režim baterie [%s]"
+                Chart item=zpBattery label="Graf výkonu baterie" period=D refresh=600000
+            }
+        }
+        Text label="Bojler" icon="water" {
+            Frame label="Bojler" {
+                Switch icon=switch item=SmartThings_Relay label="Bojler"
+                Text icon=temperature item=Sonoff_TH16_Temperature label="Teplota bojleru [%.1f °C]"
+            }
+        }
+    }
+}
