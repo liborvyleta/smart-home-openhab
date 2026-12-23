@@ -1,0 +1,6 @@
+Switch Air_Conditioner_Napajeni2 { channel="gree:airconditioner:KlimaP2:power" }
+String Air_Conditioner_Unit_Mode2 { channel="gree:airconditioner:KlimaP2:mode" }
+Switch Air_Conditioner_Turbo_Mode2 { channel="gree:airconditioner:KlimaP2:turbo" }
+Number:Temperature Air_Conditioner_Target_Temperature2 "Temperature [%.1f °C]" { channel="gree:airconditioner:KlimaP2:temperature" }
+Number Air_Conditioner_Wind_Speed2 { channel="gree:airconditioner:KlimaP2:windspeed" }
+Number:Temperature Air_Conditioner_Current_Temperature2 "Current temperature [%.1f °C]" { channel="gree:airconditioner:KlimaP2:currentTemperature" }

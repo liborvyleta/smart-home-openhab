@@ -1,0 +1,10 @@
+Thing http:url:smartthings_temp "SmartThings Teplota" [
+    baseURL="https://api.smartthings.com/v1/devices/IDZarizeni/status",
+    headers="Authorization=Bearer VYGENEROVANY_TOKEN",
+    refresh=60
+] {
+    Channels:
+        Type number : temperature "Sonoff TH16 Teplota" [
+            stateTransformation="JSONPATH:$.components.main.temperatureMeasurement.temperature.value"
+        ]
+}

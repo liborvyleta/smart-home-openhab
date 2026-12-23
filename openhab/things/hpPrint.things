@@ -1,0 +1,1 @@
+Thing hpprinter:printer:djprinter "Printer" @ "Office" [ ipAddress="IP_ADRESA_HPP", usageInterval="30", statusInterval="4" ]

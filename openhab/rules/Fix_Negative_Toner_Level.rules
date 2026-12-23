@@ -1,0 +1,20 @@
+rule "Normalize printer toner levels"
+when
+    Item PrinterBlackLevel changed or
+    Item PrinterCyanLevel changed or
+    Item PrinterMagentaLevel changed or
+    Item PrinterYellowLevel changed
+then
+    if (PrinterBlackLevel.state instanceof QuantityType && (PrinterBlackLevel.state as QuantityType<Number>).doubleValue < 0) {
+        PrinterBlackLevel.postUpdate(0)
+    }
+    if (PrinterCyanLevel.state instanceof QuantityType && (PrinterCyanLevel.state as QuantityType<Number>).doubleValue < 0) {
+        PrinterCyanLevel.postUpdate(0)
+    }
+    if (PrinterMagentaLevel.state instanceof QuantityType && (PrinterMagentaLevel.state as QuantityType<Number>).doubleValue < 0) {
+        PrinterMagentaLevel.postUpdate(0)
+    }
+    if (PrinterYellowLevel.state instanceof QuantityType && (PrinterYellowLevel.state as QuantityType<Number>).doubleValue < 0) {
+        PrinterYellowLevel.postUpdate(0)
+    }
+end

@@ -1,0 +1,33 @@
+rule "Update Grid Energy Direction"
+when
+    Item zpGridStatus changed
+then
+    logInfo("GridRule", "Pravidlo spuštěno. Aktuální hodnota: " + zpGridStatus.state)
+
+    if (zpGridStatus.state == NULL || zpGridStatus.state == UNDEF) {
+        logWarn("GridRule", "zpGridStatus je NULL nebo UNDEF, pravidlo se neprovede.")
+        zpGridStatusText.postUpdate("Neznámý stav")
+        return
+    }
+
+    val status = zpGridStatus.state as Number
+
+    switch(status.intValue) {
+        case 1: {
+            zpGridStatusText.postUpdate("Prodej do sítě")
+            logInfo("GridRule", "Probíhá export elektřiny do sítě.")
+        }
+        case 2: {
+            zpGridStatusText.postUpdate("Nákup ze sítě")
+            logInfo("GridRule", "Probíhá import elektřiny ze sítě.")
+        }
+        case 0:{
+            zpGridStatusText.postUpdate("Žádný tok")
+            logInfo("GridRule", "Nedochází k toku energie do/ze sítě.")
+        }
+        default: {
+            zpGridStatusText.postUpdate("Neznámý stav")
+            logWarn("GridRule", "Neznámá hodnota zpGridStatus: " + status)
+        }
+    }
+end

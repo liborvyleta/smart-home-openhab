@@ -1,0 +1,14 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+    default = everyUpdate
+}
+
+Items {
+    bedroomteplota_Teplota_pokoj : strategy = everyUpdate, everyMinute
+    livingroomteplota_Teplota_obyvak : strategy = everyUpdate, everyMinute
+    zpPv : strategy = everyUpdate, everyMinute
+    zpBattery : strategy = everyUpdate, everyMinute
+    zpConsumption : strategy = everyUpdate, everyMinute
+    ElectreePrice : strategy = everyUpdate, everyMinute
+    ElectreePriceRaw : strategy = everyUpdate, everyMinute
+}

@@ -1,0 +1,2 @@
+String zpBatteryStatusText "Stav baterie [%s]"
+String zpGridStatusText "Směr energie [%s]"

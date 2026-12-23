@@ -1,0 +1,6 @@
+rule "Myčka dokončila program"
+when
+    Item Dishwasher_Remaining_Program_Time changed to UNDEF
+then
+    logInfo("Mycka", "Program dokončen – stav přešel na UNDEF.")
+end

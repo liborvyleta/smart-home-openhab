@@ -1,0 +1,37 @@
+# Toto je nutné vytvořit na hlavním rozhraní openHABu: Nástroje pro vývojáře --> Widgets --> Tlačítko "+"  
+uid: SMA_widget
+tags: []
+props:
+  parameters: []
+  parameterGroups: []
+timestamp: Apr 23, 2025, 6:29:08 PM
+component: f7-card
+config:
+  title: Solární elektrárna
+slots:
+  default:
+    - component: oh-label-card
+      config:
+        icon: f7:sun_max
+        item: zpPv
+        title: Solární výkon
+    - component: oh-label-card
+      config:
+        icon: f7:battery_100
+        item: zpSoc
+        title: Baterie SOC
+    - component: oh-label-card
+      config:
+        icon: f7:house
+        item: zpConsumption
+        title: Spotřeba domu
+    - component: oh-label-card
+      config:
+        icon: f7:bolt
+        item: zpActivePower
+        title: Do sítě / Ze sítě
+    - component: oh-label-card
+      config:
+        icon: f7:calendar
+        item: zpEday
+        title: Dnešní výroba

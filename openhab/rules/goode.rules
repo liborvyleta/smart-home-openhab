@@ -1,0 +1,28 @@
+rule "ZP JSON transform" 
+when 
+    Item ZP_JSON_Out changed 
+then
+    val Pv = transform("JSONPATH","$.ppv",ZP_JSON_Out.state.toString)
+    val Battery  = transform("JSONPATH","$.pbattery1",ZP_JSON_Out.state.toString)  
+    val BatteryStatus =  transform("JSONPATH","$.battery_mode",ZP_JSON_Out.state.toString) 
+    val Soc = transform("JSONPATH","$.battery_soc",ZP_JSON_Out.state.toString)
+    val ActivePower = transform("JSONPATH","$.active_power",ZP_JSON_Out.state.toString)
+    val GridStatus = transform("JSONPATH","$.grid_in_out",ZP_JSON_Out.state.toString) 
+    val Consumption = transform("JSONPATH","$.house_consumption",ZP_JSON_Out.state.toString)
+    val Eday = transform("JSONPATH","$.e_day",ZP_JSON_Out.state.toString)
+    val Etotal = transform("JSONPATH","$.e_total",ZP_JSON_Out.state.toString)
+    val EtotalExp = transform("JSONPATH","$.meter_e_total_exp",ZP_JSON_Out.state.toString)
+    val EtotalImp = transform("JSONPATH","$.meter_e_total_imp",ZP_JSON_Out.state.toString)
+    
+    zpPv.postUpdate(Pv) 
+    zpBattery.postUpdate(Battery) 
+    zpBatteryStatus.postUpdate(BatteryStatus) 
+    zpSoc.postUpdate(Soc)    
+    zpActivePower.postUpdate(ActivePower)
+    zpGridStatus.postUpdate(GridStatus)  
+    zpConsumption.postUpdate(Consumption)
+    zpEday.postUpdate(Eday)
+    zpEtotal.postUpdate(Etotal)
+    zpEtotalExp.postUpdate(EtotalExp)
+    zpEtotalImp.postUpdate(EtotalImp)
+end

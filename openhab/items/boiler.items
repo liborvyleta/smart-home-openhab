@@ -1,0 +1,3 @@
+Number Sonoff_TH16_Temperature "Teplota bojleru [%.1f °C]" { channel="http:url:smartthings_temp:temperature" }
+Switch SmartThings_Relay "Ovladani bojleru" { channel="http:url:smartthings_relay:power" }
+Switch TimerBoiler "Virtuální spínač pro zapnutí boileru"

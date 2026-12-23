@@ -1,0 +1,7 @@
+rule "Spustit Electree skript každou hodinu"
+when
+    Time cron "0 1 * * * ?"
+then
+    logInfo("electree", "Spouštím načtení ceny z Electree API")
+    ElectreeTrigger.sendCommand(ON)
+end

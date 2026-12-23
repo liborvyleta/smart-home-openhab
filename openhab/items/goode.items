@@ -1,0 +1,12 @@
+String ZP_JSON_Out "[%s]" {channel="exec:command:goodwe_json:output"}
+Number:Power    zpPv              "zpPv [%.0f W]"          <energy> 
+Number:Power    zpBattery         "zpBattery [%.0f W]"     <energy>
+Number          zpBatteryStatus   "zpBatteryStatus [%d]"
+Number          zpSoc             "zpSoc [%d %%]"          <battery>
+Number:Power    zpActivePower     "zpActivePower [%.0f W]" <energy>
+Number          zpGridStatus      "zpGridStatus [%d]"
+Number:Power    zpConsumption     "zpConsumption [%.0f W]" <energy>
+Number:Energy   zpEday            "zpEday [%.1f kWh]"      <energy>
+Number:Energy   zpEtotal          "zpEtotal [%.0f kWh]"    <energy>
+Number:Energy   zpEtotalExp       "zpEtotalExp [%.0f kWh]" <energy>
+Number:Energy   zpEtotalImp       "zpEtotalImp [%.0f kWh]" <energy>

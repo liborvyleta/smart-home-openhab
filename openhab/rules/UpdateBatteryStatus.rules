@@ -1,0 +1,31 @@
+rule "Update Battery Status"
+when
+    Item zpBatteryStatus changed
+then
+    if (zpBatteryStatus.state == NULL || zpBatteryStatus.state == UNDEF) {
+        logWarn("BatteryRule", "zpBatteryStatus je NULL nebo UNDEF, pravidlo se neprovede.")
+        zpBatteryStatusText.postUpdate("Neznámý stav")
+        return
+    }
+
+    val status = zpBatteryStatus.state as Number
+
+    switch(status.intValue) {
+        case 1: {
+            zpBatteryStatusText.postUpdate("Pohotovostní režim")
+            logInfo("BatteryRule", "Baterie je v pohotovostním režimu")
+        }
+        case 2: {
+            zpBatteryStatusText.postUpdate("Vybíjení")
+            logInfo("BatteryRule", "Baterie se vybíjí")
+        }
+        case 3: {
+            zpBatteryStatusText.postUpdate("Nabíjení")
+            logInfo("BatteryRule", "Baterie se nabíjí")
+        }
+        default: {
+            zpBatteryStatusText.postUpdate("Neznámý stav")
+            logWarn("BatteryRule", "Neznámá hodnota zpBatteryStatus: " + status)
+        }
+    }
+end

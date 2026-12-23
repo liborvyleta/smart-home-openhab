@@ -1,0 +1,6 @@
+rule "Notifikace: Myčka je offline"
+when
+    Thing "homeconnect:dishwasher:MyckaNadobi" changed from ONLINE to OFFLINE
+then
+    sendNotification("uzivatel@email.com", "Myčka je offline")
+end

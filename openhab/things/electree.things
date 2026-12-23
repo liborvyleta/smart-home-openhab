@@ -1,0 +1,6 @@
+Thing exec:command:electree_price "Electree Price" [
+  command="bash /etc/openhab/scripts/electree.sh",
+  interval=0,
+  timeout=20,
+  autorun=false
+]

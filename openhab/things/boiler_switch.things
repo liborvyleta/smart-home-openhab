@@ -1,0 +1,12 @@
+Thing http:url:smartthings_relay "SmartThings Switch" [
+  baseURL="https://api.smartthings.com/v1/devices/IDZarizeni/commands",
+  headers="Authorization=Bearer VYGENEROVANY_TOKEN", 
+  commandMethod="POST",
+  contentType="application/json"
+] {
+    Channels:
+        Type switch : power "Boiler Power" [
+            onValue="{\"commands\":[{\"component\":\"main\",\"capability\":\"switch\",\"command\":\"on\"}]}",
+            offValue="{\"commands\":[{\"component\":\"main\",\"capability\":\"switch\",\"command\":\"off\"}]}"
+        ]
+}

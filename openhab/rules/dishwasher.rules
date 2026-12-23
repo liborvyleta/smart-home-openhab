@@ -1,0 +1,16 @@
+rule "Zakaz spusteni – dvere otevrene"
+when
+    Item Dishwasher_Napajeni received command ON
+then
+    if (Dishwasher_Door_State.state == OPEN) {
+        // Zrušíme zapnutí
+        Dishwasher_Napajeni.sendCommand(OFF)
+
+        // Pošleme notifikaci přes OpenHAB Cloud
+        sendNotification("uzivatel@email.com", "Myčka nebyla zapnuta, protože jsou otevřené dveře.")
+
+        logInfo("Mycka", "Zabráněno zapnutí myčky – dveře jsou otevřené.")
+    } else {
+        logInfo("Mycka", "Myčka byla zapnuta.")
+    }
+end

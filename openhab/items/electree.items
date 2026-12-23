@@ -1,0 +1,2 @@
+String ElectreePrice "Cena elektřiny [%s Kč/kWh]" { channel="exec:command:electree_price:output" }
+Switch ElectreeTrigger "Spustit načtení ceny" { channel="exec:command:electree_price:run" }
